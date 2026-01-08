@@ -291,8 +291,8 @@ void Target::loadTarget (int in_tar_id)
 		tar_info,
 		tar_priority,
 		tar_bonus,
-		EXTRACT (EPOCH FROM tar_bonus_time),
-		EXTRACT (EPOCH FROM tar_next_observable),
+		CAST (EXTRACT (EPOCH FROM tar_bonus_time) AS INTEGER),
+		CAST (EXTRACT (EPOCH FROM tar_next_observable) AS INTEGER),
 		tar_enabled,
 		tar_telescope_mode
 	INTO
@@ -1164,7 +1164,7 @@ int Target::selectedAsGood ()
 		tar_enabled,
 		tar_priority,
 		tar_bonus,
-		EXTRACT (EPOCH FROM tar_next_observable)
+		CAST (EXTRACT (EPOCH FROM tar_next_observable) AS INTEGER)
 	INTO
 		:d_tar_enabled,
 		:d_tar_priority :d_tar_priority_ind,

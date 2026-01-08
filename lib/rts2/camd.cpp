@@ -953,6 +953,12 @@ void Camera::changeAxisDirections (bool x_orig, bool y_orig)
 
 int Camera::sendImage (char *data, size_t dataSize)
 {
+	std::cout << "sendImage() called: "
+                       << "dataSize=" << dataSize
+                       << " dataChannels=" << (dataChannels ? dataChannels->getValueInteger() : -999)
+                       << " currentImageData=" << currentImageData
+                       << sendLog;
+
 	if (!exposureConn)
 		return -1;
 	if (calculateStatistics->getValueInteger () != STATISTIC_ONLY)

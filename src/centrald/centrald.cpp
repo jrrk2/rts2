@@ -390,7 +390,7 @@ int ConnCentrald::command ()
 	return rts2core::Connection::command ();
 }
 
-Centrald::Centrald (int argc, char **argv):Daemon (argc, argv, SERVERD_HARD_OFF | BAD_WEATHER)
+Centrald::Centrald (int argc, char **argv):Daemon (argc, argv, BAD_WEATHER)
 {
 	connNum = 0;
 
@@ -607,7 +607,7 @@ int Centrald::initValues ()
 	}
 	else
 	{
-		maskCentralState (SERVERD_ONOFF_MASK, SERVERD_HARD_OFF, "switched on centrald reboot");
+		maskCentralState (SERVERD_ONOFF_MASK, 0, "switched on centrald reboot");
 	}
 
 	nextStateChange->setValueTime (next_event_time);
@@ -801,8 +801,8 @@ int Centrald::idle ()
 		if ((getState () & SERVERD_STATUS_MASK) == SERVERD_MORNING && (call_state & SERVERD_STATUS_MASK) == SERVERD_DAY)
 		{
 			if (morning_off->getValueBool ())
-				maskCentralState (SERVERD_ONOFF_MASK, SERVERD_HARD_OFF, "switched off on day by idle routine");
-			else if (morning_standby->getValueBool () && !((getState () & SERVERD_ONOFF_MASK) == SERVERD_HARD_OFF || (getState () & SERVERD_ONOFF_MASK) == SERVERD_SOFT_OFF))
+				maskCentralState (SERVERD_ONOFF_MASK, SERVERD_SOFT_OFF, "switched off on day by idle routine");
+			else if (morning_standby->getValueBool () && !((getState () & SERVERD_ONOFF_MASK) == SERVERD_SOFT_OFF || (getState () & SERVERD_ONOFF_MASK) == SERVERD_SOFT_OFF))
 				maskCentralState (SERVERD_ONOFF_MASK, SERVERD_STANDBY, "switched to standby on day by idle routine");
 		}
 

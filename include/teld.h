@@ -1270,12 +1270,12 @@ class Telescope:public rts2core::Device
 		 * Modelling changes.
 		 */
 		rts2core::ValueRaDec *modelRaDec;
-
+	public:
 		/**
 		 * Telescope target coordinates, corrected (precessed, aberated, refracted) with modelling offset and astrometry-feedback corrections.
 		 */
 		rts2core::ValueRaDec *telTargetRaDec;
-
+	private:
 		/**
 		 * Sky speed vector. Speeds in RA and DEC for in degrees/hour.
 		 */

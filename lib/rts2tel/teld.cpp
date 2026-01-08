@@ -255,7 +255,8 @@ Telescope::Telescope (int in_argc, char **in_argv, bool diffTrack, bool hasTrack
 	createValue (modelRaDec, "MO_RTS2", "[deg] RTS2 model offsets", true, RTS2_DT_DEGREES, 0);
 	modelRaDec->setValueRaDec (0, 0);
 
-	createValue (telTargetRaDec, "tel_target", "target RA DEC telescope coordinates - virtual coordinates fed to TCS", false);
+	createValue (telTargetRaDec, "tel_target", "target RA DEC telescope coordinates - virtual coordinates fed to TCS", true);
+	telTargetRaDec->setWritable();
 
 	wcs_crval1 = wcs_crval2 = NULL;
 

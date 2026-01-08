@@ -273,11 +273,11 @@ void DevScript::postEvent (rts2core::Event * event)
 			if (script.get ())
 				script->postEvent (new rts2core::Event (event));
 			break;
-		case EVENT_SIGNAL:
+		case RTS2_LOCAL_EVENT + 256:
 			if (script.get () == 0)
 				break;
 			sig = *(int *) event->getArg ();
-			script->postEvent (new rts2core::Event (EVENT_SIGNAL, (void *) &sig));
+			script->postEvent (new rts2core::Event (RTS2_LOCAL_EVENT + 256, (void *) &sig));
 			if (sig == -1)
 			{
 				waitScript = NO_WAIT;
